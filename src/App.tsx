@@ -86,16 +86,6 @@ const projects: Project[] = [
 
 const skills = ['Python', 'Machine Learning', 'Computer Vision', 'FastAPI', 'Power BI', 'Tableau', 'VS Code', 'Google Colab', 'Jupiter', 'Microsoft (Excel, Word, PPT)'];
 
-const sectionNavigation = [
-  { id: 'top', label: 'Start' },
-  { id: 'about', label: 'About' },
-  { id: 'work', label: 'Work' },
-  { id: 'journey', label: 'Journey' },
-  { id: 'certifications', label: 'Credentials' },
-  { id: 'contact', label: 'Contact' },
-] as const;
-type SectionId = (typeof sectionNavigation)[number]['id'];
-
 const certifications = [
   { number: '01', title: 'Introduction to Programming with Python', issuer: 'CS50’s / Harvard University', detail: 'A foundations-first course in programming, problem solving, and Python.' },
   { number: '02', title: 'Aikyam 2026', issuer: 'RV Institute of Technology and Management, Bengaluru', detail: 'National Level IPR Conclave focused on ideas, innovation, and ownership.' },
@@ -238,35 +228,11 @@ function App() {
   const [projectTilt, setProjectTilt] = useState<Tilt>({ x: 0, y: 0 });
   const [activeProject, setActiveProject] = useState<Project | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<SectionId>('top');
-  const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
     const handlePointerMove = (event: PointerEvent) => setPointer({ x: event.clientX, y: event.clientY });
     window.addEventListener('pointermove', handlePointerMove);
     return () => window.removeEventListener('pointermove', handlePointerMove);
-  }, []);
-
-  useEffect(() => {
-    const updatePagePosition = () => {
-      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const nextProgress = scrollableHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollableHeight) * 100)) : 0;
-      const currentSection = [...sectionNavigation].reverse().find(({ id }) => {
-        const section = document.getElementById(id);
-        return section && section.getBoundingClientRect().top <= window.innerHeight * 0.38;
-      });
-
-      setScrollProgress(nextProgress);
-      if (currentSection) setActiveSection(currentSection.id);
-    };
-
-    updatePagePosition();
-    window.addEventListener('scroll', updatePagePosition, { passive: true });
-    window.addEventListener('resize', updatePagePosition);
-    return () => {
-      window.removeEventListener('scroll', updatePagePosition);
-      window.removeEventListener('resize', updatePagePosition);
-    };
   }, []);
 
   const handleBoardMove = (event: MouseEvent<HTMLDivElement>) => {
@@ -285,20 +251,12 @@ function App() {
 
   const pointerStyle: CSSProperties = { left: pointer.x, top: pointer.y };
   const boardStyle: CSSProperties = { transform: `perspective(1600px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` };
-  const activeSectionIndex = sectionNavigation.findIndex(({ id }) => id === activeSection);
-  const activeSectionLabel = sectionNavigation[activeSectionIndex]?.label ?? sectionNavigation[0].label;
   const projectTiltStyle: CSSProperties = { transform: `perspective(1400px) rotateX(${projectTilt.x}deg) rotateY(${projectTilt.y}deg)` };
 
   return (
     <div className="site-shell">
       <div className="grain" aria-hidden="true" />
       <div className="cursor-orb" style={pointerStyle} aria-hidden="true"><span /></div>
-      <div className="scroll-progress" aria-hidden="true"><span style={{ width: `${scrollProgress}%` }} /></div>
-      <aside className="section-rail" aria-label="Page sections">
-        <span className="section-rail-count">{String(activeSectionIndex + 1).padStart(2, '0')} / {String(sectionNavigation.length).padStart(2, '0')}</span>
-        <nav>{sectionNavigation.map(({ id, label }) => <a className={`section-rail-link ${activeSection === id ? 'is-active' : ''}`} href={`#${id}`} key={id} aria-label={`Go to ${label}`} title={label}><span /></a>)}</nav>
-        <span className="section-rail-label">{activeSectionLabel}</span>
-      </aside>
 
       <header className="topbar">
         <a className="brand" href="#top" aria-label="Rusfid K home"><span className="brand-mark">RK</span><span>Rusfid K</span></a>
