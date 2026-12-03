@@ -18,8 +18,9 @@
 - Oversized editorial typography for strong visual hierarchy.
 - Hero: portfolio content inside a floating cream "screen" panel on deep navy stage; animated abstract portrait, hover tilt, orbiting rings, mouse-following cursor orb, floating motion labels.
 - One-page experience with anchored sections: hero, about, projects, education, skills, certificates, contact.
-- Certificates section: animated 3D-style showcase of all five certifications from resume; each card has hover motion, issuer details, navy-and-cream presentation.
+- Certificates section: animated 3D-style showcase of all five certifications; each card has hover motion, issuer details, navy-and-cream presentation.
 - Resume displayed as an interactive 3D document with tilt movement, orbiting accents, profile stamp, and download/open buttons — not just a plain link.
+- Guided storytelling layer (recently added): slim animated scroll progress bar at top + section rail on the right that highlights the current section and supports direct jumps; rail hidden on smaller screens to keep mobile clean.
 - Project visuals for NutriVision and Marine Litter Drift; stronger hierarchy for projects/education/skills/contact.
 - Responsive layout with mobile navigation menu.
 - Contact section uses direct email and phone links.
@@ -30,13 +31,14 @@
 - Built as a single-page portfolio rather than multi-route app; suits a resume profile.
 - Resume content extracted from an uploaded photo: AI/ML engineering focus, two highlighted projects (NutriVision, Marine Litter Drift), education, skills, five certifications.
 - Certificates and resume integrated as 3D-animated elements to match the established motion system rather than introducing a new visual style.
-- Redesign chosen to match user's reference image: dark navy gallery + cream panels + silver details.
+- Redesign matches user's reference image: dark navy gallery + cream panels + silver details.
+- Scroll progress bar + section rail added as guided navigation; desktop-only rail keeps mobile layout uncluttered.
 - Vite + React stack; type checking and lint must pass.
 
 ## Open questions & assumptions
 
-- Exact resume details were inferred from the photo; specifics (dates, institution names, contact info, certificate issuer names) may need verification against source.
+- Exact resume details were inferred from the photo; specifics (dates, institutions, contact info, certificate issuers) may need verification.
 - Navy/cream/silver exact hex values not pinned down; chosen to fit aesthetic.
 - Resume download/open buttons may need a real file path or hosted PDF to function.
-- No backend or form submission handling assumed; contact links are direct `mailto:`/`tel:`.
-- Accessibility level for motion-heavy interactions not yet specified; consider `prefers-reduced-motion` support.
+- No backend assumed; contact links are direct `mailto:`/`tel:`.
+- Accessibility for motion-heavy interactions not yet specified; consider `prefers-reduced-motion` support (also applies to new progress bar/rail animations).
