@@ -297,7 +297,7 @@ function App() {
                   <div className="board-actions"><a href="#work" className="board-button">See my work <ArrowUpRight size={14} /></a><a href="mailto:rusfidrusfee@gmail.com">Start a project</a></div>
                 </div>
                 <div className="portrait-stage" aria-label="Portrait of Rusfid">
-                  <img className="portrait-photo" src="/rusfid-hero-person.jpg" alt="Rusfid wearing a suit and sunglasses" /><div className="portrait-caption">AI / ML<br />CSE 2027</div>
+                  <img className="portrait-photo" src="/rusfid-hero-person-copy.jpg" alt="Rusfid wearing a suit and sunglasses" /><div className="portrait-caption">AI / ML<br />CSE 2027</div>
                 </div>
               </div>
               <div className="board-foot"><span>AVAILABLE FOR WORK</span><span>REMOTE-FIRST / WORLDWIDE</span><span>SCROLL ↓</span></div>
