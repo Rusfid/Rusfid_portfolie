@@ -74,7 +74,7 @@ h1 em, h2 em { color: var(--silver); font-family: 'Playfair Display', serif; fon
 .board-actions > a:not(.board-button) { color: #69777a; font-weight: 600; }
 .portrait-stage { height: 350px; position: relative; overflow: hidden; align-self: end; background: #c3cccd; }
 .portrait-stage:after { content: ''; position: absolute; inset: 0; opacity: .18; background: repeating-linear-gradient(90deg, transparent 0 29px, rgba(8,21,34,.12) 30px 31px); pointer-events: none; }
-.portrait-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.portrait-photo { display: block; width: 100%; height: 100%; object-fit: contain; object-position: right center; }
 .portrait-caption { position: absolute; z-index: 4; bottom: 13px; left: 17px; color: #f4efe5; font: 8px/1.5 'DM Mono', monospace; letter-spacing: .08em; text-shadow: 0 1px 5px rgba(8,21,34,.6); }
 .board-foot { display: flex; justify-content: space-between; padding: 15px 4px 0; color: #788486; font-size: 7px; }
 .scene-orbit { position: absolute; border: 1px solid rgba(174,185,188,.45); border-radius: 50%; pointer-events: none; }
