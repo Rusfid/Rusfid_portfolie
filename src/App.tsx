@@ -296,8 +296,8 @@ function App() {
                   <div className="role-card"><span>AI/ML Engineer</span><small>01 / 04</small><i className="role-screw screw-one" /><i className="role-screw screw-two" /><i className="role-screw screw-three" /><i className="role-screw screw-four" /></div>
                   <div className="board-actions"><a href="#work" className="board-button">See my work <ArrowUpRight size={14} /></a><a href="mailto:rusfidrusfee@gmail.com">Start a project</a></div>
                 </div>
-                <div className="portrait-stage" aria-label="Abstract portrait illustration of Rusfid">
-                  <div className="portrait-glow" /><div className="portrait-head"><div className="hair" /><div className="face-shade" /></div><div className="portrait-neck" /><div className="portrait-suit"><div className="shirt" /><div className="tie" /><div className="lapel lapel-left" /><div className="lapel lapel-right" /></div><div className="portrait-caption">AI / ML<br />CSE 2027</div>
+                <div className="portrait-stage" aria-label="Portrait of Rusfid">
+                  <img className="portrait-photo" src="/rusfid-hero-person.jpg" alt="Rusfid wearing a suit and sunglasses" /><div className="portrait-caption">AI / ML<br />CSE 2027</div>
                 </div>
               </div>
               <div className="board-foot"><span>AVAILABLE FOR WORK</span><span>REMOTE-FIRST / WORLDWIDE</span><span>SCROLL ↓</span></div>
